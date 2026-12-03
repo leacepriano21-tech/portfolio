@@ -1,5 +1,7 @@
 # Lea Fee A. Cepriano — Portfolio
 
+**Live: https://leafeecepriano.vercel.app**
+
 My personal portfolio site: who I am, what I work with, and the projects I've built, with screenshots of each one.
 
 ## Projects featured
