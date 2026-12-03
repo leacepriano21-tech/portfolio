@@ -19,7 +19,7 @@ My personal portfolio site: who I am, what I work with, and the projects I've bu
 - Light and dark themes follow the visitor's system setting.
 - Responsive from phone to desktop; screenshots open in an accessible viewer (`<dialog>`, keyboard arrows, Esc).
 - Screenshots were captured from each app running locally with its fictional demo data; the Arduino schematic and flowchart are hand-made SVGs.
-- Hosted on **Vercel** as a static site.
+- Hosted on **Vercel** as a static site; every push to `main` deploys automatically. `vercel.json` adds image caching and basic security headers.
 
 ## Run locally
 
