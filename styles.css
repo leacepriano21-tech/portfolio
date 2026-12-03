@@ -183,6 +183,10 @@ code { font-size: .9em; background: var(--accent-soft); padding: .1em .35em; bor
 .project-body p { color: var(--muted); }
 .link-repo { font-weight: 700; text-decoration: none; }
 .link-repo:hover { text-decoration: underline; }
+.repo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.ci-badge { display: inline-flex; line-height: 0; border-radius: 4px; }
+.ci-badge img { display: block; height: 20px; width: auto; }
+.ci-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .highlights { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .highlights li {
   position: relative; padding-left: 26px; color: var(--muted); font-size: .97rem;
