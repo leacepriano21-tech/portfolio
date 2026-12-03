@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Firmware flow: Bluetooth plant-watering car</title>
+  <desc id="d">Power on, setup, then a loop that reads one command character, handles drive, spray, speed and stop commands, checks the drive failsafe and the pump timer, and repeats.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#374151"/>
+    </marker>
+    <style>
+      .step { fill: #ffffff; stroke: #1f2937; stroke-width: 2; }
+      .loop { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; }
+      .cmd { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2; }
+      .safe { fill: #fff7ed; stroke: #ea580c; stroke-width: 2; }
+      .h { font-size: 18px; font-weight: 700; fill: #111827; }
+      .t { font-size: 14.5px; fill: #374151; }
+      .c { font-size: 14px; font-weight: 600; fill: #14532d; }
+      .lbl { font-size: 13.5px; font-weight: 600; fill: #374151; }
+      .line { stroke: #374151; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1000" height="1000" fill="#ffffff"/>
+
+  <!-- Start -->
+  <rect x="400" y="24" width="200" height="50" rx="25" fill="#111827"/>
+  <text x="500" y="55" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Power on</text>
+  <path class="line" d="M500 74 V104"/>
+
+  <!-- setup -->
+  <rect class="step" x="280" y="106" width="440" height="92" rx="10"/>
+  <text class="h" x="500" y="134" text-anchor="middle">setup()</text>
+  <text class="t" x="500" y="158" text-anchor="middle">Relay OFF before the pin becomes an output</text>
+  <text class="t" x="500" y="180" text-anchor="middle">Motor pins as outputs · start USB and Bluetooth at 9600</text>
+  <path class="line" d="M500 198 V236"/>
+
+  <!-- loop header -->
+  <rect class="loop" x="330" y="238" width="340" height="56" rx="10"/>
+  <text class="h" x="500" y="263" text-anchor="middle">loop()</text>
+  <text class="t" x="500" y="284" text-anchor="middle">no delay(): runs thousands of times a second</text>
+  <path class="line" d="M500 294 V326"/>
+
+  <!-- decision -->
+  <polygon points="500,328 650,398 500,468 350,398" class="step"/>
+  <text class="h" x="500" y="394" text-anchor="middle">Command</text>
+  <text class="h" x="500" y="416" text-anchor="middle">waiting?</text>
+  <text class="lbl" x="660" y="390">yes</text>
+  <text class="lbl" x="512" y="492">no</text>
+  <path class="line" d="M650 398 H716"/>
+
+  <!-- handleCommand -->
+  <rect class="cmd" x="718" y="250" width="262" height="300" rx="10"/>
+  <text class="h" x="849" y="280" text-anchor="middle">handleCommand(c)</text>
+  <text class="c" x="736" y="314">F B L R G I H J S</text>
+  <text class="t" x="736" y="334">drive in 8 directions or stop</text>
+  <text class="c" x="736" y="368">W  w  U</text>
+  <text class="t" x="736" y="388">spray on · off · 3 s burst</text>
+  <text class="c" x="736" y="422">0 … 9  q</text>
+  <text class="t" x="736" y="442">speed steps · full speed</text>
+  <text class="c" x="736" y="476">D</text>
+  <text class="t" x="756" y="476">emergency stop (all)</text>
+  <text class="c" x="736" y="510">?</text>
+  <text class="t" x="756" y="510">reply with status</text>
+  <text class="t" x="736" y="536">other characters: ignored</text>
+  <path class="line" d="M849 550 V612 H752"/>
+
+  <!-- failsafe -->
+  <path class="line" d="M500 468 V560"/>
+  <rect class="safe" x="250" y="562" width="500" height="100" rx="10"/>
+  <text class="h" x="500" y="592" text-anchor="middle">Drive failsafe</text>
+  <text class="t" x="500" y="618" text-anchor="middle">Moving, but no drive command for 700 ms?</text>
+  <text class="t" x="500" y="640" text-anchor="middle">→ stop the motors (phone out of range or app closed)</text>
+  <path class="line" d="M500 662 V700"/>
+
+  <!-- pump timer -->
+  <rect class="safe" x="250" y="702" width="500" height="122" rx="10"/>
+  <text class="h" x="500" y="732" text-anchor="middle">Pump timer</text>
+  <text class="t" x="500" y="758" text-anchor="middle">Pump on and: burst finished, 10 s limit reached,</text>
+  <text class="t" x="500" y="780" text-anchor="middle">or water-level sensor reads low?</text>
+  <text class="t" x="500" y="802" text-anchor="middle">→ switch the relay off</text>
+
+  <!-- back to loop -->
+  <path class="line" d="M250 763 H110 V266 H328"/>
+  <text class="lbl" x="122" y="520" transform="rotate(-90 122 520)" text-anchor="middle">repeat</text>
+
+  <!-- footer note -->
+  <text class="t" x="500" y="884" text-anchor="middle">Commands come from a Bluetooth RC-car app (HC-05) or the USB Serial Monitor.</text>
+  <text class="t" x="500" y="908" text-anchor="middle">Each command is a single character, so any standard RC app works without changes.</text>
+</svg>

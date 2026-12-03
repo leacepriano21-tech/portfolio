@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Wiring schematic: Bluetooth plant-watering car</title>
+  <desc id="d">Arduino Uno connected to an HC-05 Bluetooth module, an L298N motor driver with two DC motors, a relay that switches a water pump, an optional water-level sensor, and the batteries.</desc>
+  <defs>
+    <style>
+      .box { fill: #ffffff; stroke: #1f2937; stroke-width: 2; }
+      .uno { fill: #e6f4f5; stroke: #00878f; stroke-width: 2.5; }
+      .title { font-size: 18px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 13px; fill: #4b5563; }
+      .pin { font-size: 13px; font-weight: 600; fill: #111827; }
+      .pinr { font-size: 13px; font-weight: 600; fill: #111827; text-anchor: end; }
+      .note { font-size: 12.5px; fill: #374151; }
+      .sig { stroke: #2563eb; stroke-width: 2.5; fill: none; }
+      .pwr { stroke: #dc2626; stroke-width: 2.5; fill: none; }
+      .gnd { stroke: #111827; stroke-width: 2.5; fill: none; }
+      .h2o { stroke: #0ea5e9; stroke-width: 3; fill: none; stroke-dasharray: 7 5; }
+      .dot { fill: #111827; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="840" fill="#ffffff"/>
+
+  <!-- ===== Battery for motors ===== -->
+  <rect class="box" x="870" y="40" width="190" height="64" rx="8"/>
+  <text class="title" x="965" y="68" text-anchor="middle">2 × 18650 battery</text>
+  <text class="sub" x="965" y="90" text-anchor="middle">7.4 V · motors</text>
+  <path class="pwr" d="M930 104 V190"/>
+  <path class="gnd" d="M1000 104 V190"/>
+  <text class="note" x="937" y="150">+</text>
+  <text class="note" x="1007" y="150">−</text>
+
+  <!-- ===== Arduino Uno ===== -->
+  <rect class="uno" x="480" y="160" width="240" height="430" rx="12"/>
+  <text class="title" x="600" y="196" text-anchor="middle">Arduino Uno</text>
+  <text class="sub" x="600" y="216" text-anchor="middle">ATmega328P · 5 V</text>
+  <!-- left pins -->
+  <text class="pin" x="492" y="255">D10 (RX)</text>
+  <text class="pin" x="492" y="295">D11 (TX)</text>
+  <text class="pin" x="492" y="475">5V</text>
+  <text class="pin" x="492" y="515">GND</text>
+  <!-- right pins -->
+  <text class="pinr" x="708" y="235">D5 · PWM</text>
+  <text class="pinr" x="708" y="270">D7</text>
+  <text class="pinr" x="708" y="305">D8</text>
+  <text class="pinr" x="708" y="340">D6 · PWM</text>
+  <text class="pinr" x="708" y="375">D9</text>
+  <text class="pinr" x="708" y="410">D12</text>
+  <text class="pinr" x="708" y="565">GND</text>
+  <!-- bottom pins -->
+  <text class="pin" x="518" y="578">A0</text>
+  <text class="pin" x="628" y="578">D3</text>
+
+  <!-- ===== HC-05 ===== -->
+  <rect class="box" x="90" y="200" width="190" height="170" rx="10"/>
+  <text class="title" x="185" y="232" text-anchor="middle">HC-05 Bluetooth</text>
+  <text class="pinr" x="268" y="255">TXD</text>
+  <text class="pinr" x="268" y="295">RXD</text>
+  <text class="pinr" x="268" y="325">VCC</text>
+  <text class="pinr" x="268" y="355">GND</text>
+  <text class="sub" x="104" y="355">9600 baud</text>
+  <path class="sig" d="M280 250 H480"/>
+  <path class="sig" d="M280 290 H370"/>
+  <path class="sig" d="M440 290 H480"/>
+  <rect x="370" y="276" width="70" height="28" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text class="note" x="405" y="295" text-anchor="middle">1k / 2k</text>
+  <text class="note" x="405" y="322" text-anchor="middle">divider: 5 V → 3.3 V</text>
+  <path class="pwr" d="M280 320 H330 V470 H480"/>
+  <path class="gnd" d="M280 350 H350 V510 H480"/>
+
+  <!-- ===== L298N ===== -->
+  <rect class="box" x="860" y="190" width="200" height="250" rx="10"/>
+  <text class="title" x="960" y="428" text-anchor="middle">L298N driver</text>
+  <text class="pin" x="872" y="235">ENA</text>
+  <text class="pin" x="872" y="270">IN1</text>
+  <text class="pin" x="872" y="305">IN2</text>
+  <text class="pin" x="872" y="340">ENB</text>
+  <text class="pin" x="872" y="375">IN3</text>
+  <text class="pin" x="872" y="410">IN4</text>
+  <text class="note" x="938" y="208">12V</text>
+  <text class="note" x="1006" y="208">GND</text>
+  <path class="sig" d="M720 230 H860"/>
+  <path class="sig" d="M720 265 H860"/>
+  <path class="sig" d="M720 300 H860"/>
+  <path class="sig" d="M720 335 H860"/>
+  <path class="sig" d="M720 370 H860"/>
+  <path class="sig" d="M720 405 H860"/>
+  <text class="note" x="790" y="222" text-anchor="middle">speed (PWM)</text>
+  <text class="note" x="790" y="327" text-anchor="middle">speed (PWM)</text>
+  <!-- common ground -->
+  <path class="gnd" d="M720 560 H990 V440"/>
+  <circle class="dot" cx="990" cy="440" r="4"/>
+
+  <!-- ===== Motors ===== -->
+  <path class="gnd" d="M1060 240 H1100" stroke="#6b7280"/>
+  <path class="gnd" d="M1060 270 H1100" stroke="#6b7280"/>
+  <circle cx="1132" cy="255" r="32" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+  <text class="title" x="1132" y="262" text-anchor="middle">M</text>
+  <text class="note" x="1132" y="305" text-anchor="middle">Left motor</text>
+  <text class="note" x="1066" y="232">OUT1/2</text>
+  <path class="gnd" d="M1060 360 H1100" stroke="#6b7280"/>
+  <path class="gnd" d="M1060 390 H1100" stroke="#6b7280"/>
+  <circle cx="1132" cy="375" r="32" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+  <text class="title" x="1132" y="382" text-anchor="middle">M</text>
+  <text class="note" x="1132" y="425" text-anchor="middle">Right motor</text>
+  <text class="note" x="1066" y="352">OUT3/4</text>
+
+  <!-- ===== Water-level sensor ===== -->
+  <rect class="box" x="200" y="640" width="200" height="90" rx="10"/>
+  <text class="title" x="300" y="672" text-anchor="middle">Water-level sensor</text>
+  <text class="sub" x="300" y="694" text-anchor="middle">optional · in the tank</text>
+  <text class="sub" x="300" y="714" text-anchor="middle">stops the pump if dry</text>
+  <path class="sig" d="M530 590 V685 H400"/>
+
+  <!-- ===== Relay ===== -->
+  <rect class="box" x="560" y="640" width="170" height="90" rx="10"/>
+  <text class="title" x="645" y="672" text-anchor="middle">Relay module</text>
+  <text class="sub" x="645" y="694" text-anchor="middle">active LOW</text>
+  <text class="pin" x="572" y="720">COM</text>
+  <text class="pinr" x="718" y="720">NO</text>
+  <path class="sig" d="M640 590 V640"/>
+  <text class="note" x="648" y="622">IN</text>
+
+  <!-- ===== Pump ===== -->
+  <rect class="box" x="800" y="640" width="160" height="90" rx="10"/>
+  <text class="title" x="880" y="672" text-anchor="middle">Mini water pump</text>
+  <text class="sub" x="880" y="694" text-anchor="middle">3–6 V DC, submersible</text>
+  <path class="pwr" d="M706 730 V765 H830 V730"/>
+  <text class="note" x="768" y="757" text-anchor="middle">pump +</text>
+
+  <!-- ===== Pump supply ===== -->
+  <rect class="box" x="1010" y="640" width="160" height="90" rx="10"/>
+  <text class="title" x="1090" y="672" text-anchor="middle">Pump supply</text>
+  <text class="sub" x="1090" y="694" text-anchor="middle">4 × AA or 5 V bank</text>
+  <path class="gnd" d="M960 700 H1010"/>
+  <text class="note" x="985" y="692" text-anchor="middle">−</text>
+  <path class="pwr" d="M1090 730 V800 H592 V730"/>
+  <text class="note" x="840" y="822" text-anchor="middle">pump supply + → relay COM (relay switches the pump's + line)</text>
+
+  <!-- ===== Water line ===== -->
+  <path class="h2o" d="M880 640 V600 H1040"/>
+  <text class="note" x="1046" y="604">tubing → spray nozzle</text>
+
+  <!-- ===== Legend ===== -->
+  <g transform="translate(40 60)">
+    <rect x="0" y="0" width="300" height="110" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+    <path class="sig" d="M18 26 H62"/><text class="note" x="72" y="30">Signal (Arduino pins)</text>
+    <path class="pwr" d="M18 50 H62"/><text class="note" x="72" y="54">Power (+)</text>
+    <path class="gnd" d="M18 74 H62"/><text class="note" x="72" y="78">Ground (all grounds joined)</text>
+    <path class="h2o" d="M18 96 H62"/><text class="note" x="72" y="100">Water</text>
+  </g>
+</svg>
