@@ -12,6 +12,7 @@ My personal portfolio site: who I am, what I work with, and the projects I've bu
 | Food Ordering System | JavaScript, Node.js, Express, SQLite | [repo](https://github.com/leacepriano21-tech/food-ordering-system) |
 | Barangay Information System | Next.js, React, CSS | [repo](https://github.com/leacepriano21-tech/barangay-information-system) |
 | Bluetooth Plant-Watering Car | Arduino (C++), HC-05, L298N | [repo](https://github.com/leacepriano21-tech/bluetooth-plant-watering-car) |
+| Bluetooth RC Car with Obstacle Stop | Arduino (C++), HC-05, HC-SR04, L298N | [repo](https://github.com/leacepriano21-tech/bluetooth-rc-car) |
 
 ## How it's built
 
@@ -38,7 +39,8 @@ script.js         mobile menu and screenshot viewer
 assets/
   lea.webp        portrait
   shots/          app screenshots (inventory, food, barangay)
-  arduino/        schematic.svg and flow.svg
+  arduino/        plant-watering car: schematic.svg and flow.svg
+  arduino-rc/     RC car with obstacle stop: schematic.svg and flow.svg
   og.png          social preview image
   favicon.svg, apple-touch-icon.png
 ```

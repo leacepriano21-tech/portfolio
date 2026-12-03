@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1080" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Firmware flow: Bluetooth RC car with obstacle stop</title>
+  <desc id="d">Power on, setup, then a loop that handles one command, measures the distance ahead with an interrupt-timed ultrasonic echo, applies the slow, stop and clear rules, checks the drive failsafe, and repeats.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#374151"/>
+    </marker>
+    <style>
+      .step { fill: #ffffff; stroke: #1f2937; stroke-width: 2; }
+      .loop { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; }
+      .cmd { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2; }
+      .sense { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2; }
+      .safe { fill: #fff7ed; stroke: #ea580c; stroke-width: 2; }
+      .h { font-size: 18px; font-weight: 700; fill: #111827; }
+      .t { font-size: 14.5px; fill: #374151; }
+      .c { font-size: 14px; font-weight: 600; fill: #14532d; }
+      .lbl { font-size: 13.5px; font-weight: 600; fill: #374151; }
+      .line { stroke: #374151; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1000" height="1080" fill="#ffffff"/>
+
+  <rect x="400" y="24" width="200" height="50" rx="25" fill="#111827"/>
+  <text x="500" y="55" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Power on</text>
+  <path class="line" d="M500 74 V104"/>
+
+  <rect class="step" x="280" y="106" width="440" height="92" rx="10"/>
+  <text class="h" x="500" y="134" text-anchor="middle">setup()</text>
+  <text class="t" x="500" y="158" text-anchor="middle">Motor and sensor pins · echo interrupt on D2</text>
+  <text class="t" x="500" y="180" text-anchor="middle">Start USB and Bluetooth at 9600 baud</text>
+  <path class="line" d="M500 198 V236"/>
+
+  <rect class="loop" x="330" y="238" width="340" height="56" rx="10"/>
+  <text class="h" x="500" y="263" text-anchor="middle">loop()</text>
+  <text class="t" x="500" y="284" text-anchor="middle">no delay(), no pulseIn(): never stops listening</text>
+  <path class="line" d="M500 294 V326"/>
+
+  <polygon points="500,328 650,398 500,468 350,398" class="step"/>
+  <text class="h" x="500" y="394" text-anchor="middle">Command</text>
+  <text class="h" x="500" y="416" text-anchor="middle">waiting?</text>
+  <text class="lbl" x="660" y="390">yes</text>
+  <text class="lbl" x="512" y="492">no</text>
+  <path class="line" d="M650 398 H716"/>
+
+  <rect class="cmd" x="718" y="262" width="262" height="276" rx="10"/>
+  <text class="h" x="849" y="292" text-anchor="middle">handleCommand(c)</text>
+  <text class="c" x="736" y="326">F B L R G I H J</text>
+  <text class="t" x="736" y="346">drive in 8 directions</text>
+  <text class="t" x="736" y="368">(F, G, I ignored while blocked)</text>
+  <text class="c" x="736" y="402">S  D</text>
+  <text class="t" x="776" y="402">stop</text>
+  <text class="c" x="736" y="436">0 … 9  q</text>
+  <text class="t" x="736" y="456">speed steps · full speed</text>
+  <text class="c" x="736" y="490">?</text>
+  <text class="t" x="756" y="490">reply with status + distance</text>
+  <text class="t" x="736" y="520">other characters: ignored</text>
+  <path class="line" d="M849 538 V610 H752"/>
+
+  <path class="line" d="M500 468 V560"/>
+  <rect class="sense" x="250" y="562" width="500" height="104" rx="10"/>
+  <text class="h" x="500" y="592" text-anchor="middle">Measure distance (HC-SR04)</text>
+  <text class="t" x="500" y="618" text-anchor="middle">Every 60 ms: 10 µs trigger pulse. The interrupt times the echo;</text>
+  <text class="t" x="500" y="640" text-anchor="middle">cm = echo µs ÷ 58 · no echo in 30 ms = nothing in range</text>
+  <path class="line" d="M500 666 V700"/>
+
+  <rect class="safe" x="250" y="702" width="500" height="126" rx="10"/>
+  <text class="h" x="500" y="732" text-anchor="middle">Obstacle rules</text>
+  <text class="t" x="500" y="758" text-anchor="middle">≤ 50 cm: cap forward speed</text>
+  <text class="t" x="500" y="780" text-anchor="middle">≤ 20 cm: stop, block forward, LED on, tell the phone</text>
+  <text class="t" x="500" y="802" text-anchor="middle">≥ 25 cm again: unblock, "Path clear"</text>
+  <path class="line" d="M500 828 V862"/>
+
+  <rect class="safe" x="250" y="864" width="500" height="80" rx="10"/>
+  <text class="h" x="500" y="894" text-anchor="middle">Drive failsafe</text>
+  <text class="t" x="500" y="920" text-anchor="middle">Moving, but no drive command for 700 ms? → stop</text>
+
+  <path class="line" d="M250 904 H110 V266 H328"/>
+  <text class="lbl" x="122" y="590" transform="rotate(-90 122 590)" text-anchor="middle">repeat</text>
+
+  <text class="t" x="500" y="990" text-anchor="middle">Reversing and turning still work while forward is blocked, so the driver can steer away.</text>
+  <text class="t" x="500" y="1014" text-anchor="middle">The sensor faces forward only; reversing is not protected.</text>
+</svg>

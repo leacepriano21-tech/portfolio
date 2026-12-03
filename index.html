@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0f766e">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lea Fee A. Cepriano · Software Developer">
-  <meta property="og:description" content="Python, SQL and JavaScript developer. Projects: Django inventory system, Node.js food ordering, Next.js barangay information system, Arduino plant-watering car.">
+  <meta property="og:description" content="Python, SQL and JavaScript developer. Projects: Django inventory system, Node.js food ordering, Next.js barangay information system, two Arduino Bluetooth cars.">
   <meta property="og:url" content="https://leafeecepriano.vercel.app/">
   <meta property="og:image" content="https://leafeecepriano.vercel.app/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -128,7 +128,7 @@
       <div class="container">
         <p class="kicker">Projects</p>
         <h2>Things I've built</h2>
-        <p class="section-intro">Four projects from my own earlier work, rebuilt cleanly in 2026 with tests and documentation. Click any screenshot to enlarge it. The data shown is fictional demo data.</p>
+        <p class="section-intro">Five projects from my own earlier work, rebuilt cleanly in 2026 with tests and documentation. Click any screenshot to enlarge it. The data shown is fictional demo data.</p>
 
         <!-- Inventory -->
         <article class="project" id="project-inventory">
@@ -256,6 +256,33 @@
           <div class="gallery gallery-diagrams">
             <button class="shot shot-diagram" type="button" data-caption="Wiring schematic: Arduino Uno, HC-05, L298N, motors, relay, pump and power"><img src="assets/arduino/schematic.svg" width="1200" height="840" loading="lazy" alt="Wiring schematic of the plant-watering car"></button>
             <button class="shot shot-diagram" type="button" data-caption="Firmware flow: setup, then a loop that handles commands, the failsafe and the pump timer"><img src="assets/arduino/flow.svg" width="1000" height="1000" loading="lazy" alt="Flowchart of the car's firmware"></button>
+          </div>
+        </article>
+
+        <!-- Arduino: Bluetooth RC car -->
+        <article class="project" id="project-rc-car">
+          <div class="project-head">
+            <span class="project-num" aria-hidden="true">05</span>
+            <div>
+              <h3>Bluetooth RC Car with Obstacle Stop</h3>
+              <ul class="tags tags-sm"><li>Arduino (C++)</li><li>HC-05 Bluetooth</li><li>HC-SR04 ultrasonic</li><li>L298N</li><li>Interrupts</li></ul>
+            </div>
+          </div>
+          <div class="project-body">
+            <div>
+              <p>A remote-controlled car driven from an Android phone over Bluetooth, with an ultrasonic sensor that slows it down near obstacles and stops it before a collision.</p>
+              <a class="link-repo" href="https://github.com/leacepriano21-tech/bluetooth-rc-car" target="_blank" rel="noopener">View code on GitHub →</a>
+            </div>
+            <ul class="highlights">
+              <li><strong>8-direction driving</strong> with 10 speed steps, from any Bluetooth RC-car app.</li>
+              <li><strong>Obstacle stop:</strong> at 20 cm it stops and refuses to go forward until the path is clear; reversing and turning still work.</li>
+              <li><strong>Slow zone</strong> within 50 cm, plus "forward blocked" and "path clear" messages on the phone.</li>
+              <li><strong>Interrupt-timed echo</strong> instead of <code>pulseIn()</code>, so the car never stops listening for commands.</li>
+            </ul>
+          </div>
+          <div class="gallery gallery-diagrams">
+            <button class="shot shot-diagram" type="button" data-caption="Wiring schematic: Arduino Uno, HC-05, HC-SR04 ultrasonic sensor, L298N, motors and battery"><img src="assets/arduino-rc/schematic.svg" width="1200" height="760" loading="lazy" alt="Wiring schematic of the Bluetooth RC car with obstacle stop"></button>
+            <button class="shot shot-diagram" type="button" data-caption="Firmware flow: commands, distance measurement, obstacle rules and the failsafe"><img src="assets/arduino-rc/flow.svg" width="1000" height="1080" loading="lazy" alt="Flowchart of the RC car's firmware"></button>
           </div>
         </article>
       </div>
