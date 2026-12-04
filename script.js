@@ -3,6 +3,9 @@
 
 (() => {
   // ----- Mobile navigation -----
+  // Without this class styles.css keeps the links visible on small screens;
+  // with it they collapse behind the menu button.
+  document.documentElement.classList.add('js');
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('site-nav');
   if (toggle && nav) {
@@ -48,11 +51,13 @@
     });
   });
 
+  // A click anywhere except the image, its caption and the controls closes the
+  // viewer, including the dark area beside a narrow (phone) screenshot.
   dialog.addEventListener('click', (e) => {
     const action = e.target.closest('[data-lb]')?.dataset.lb;
     if (action === 'prev') show(index - 1);
     else if (action === 'next') show(index + 1);
-    else if (action === 'close' || e.target === dialog) dialog.close();
+    else if (action === 'close' || !e.target.closest('.lightbox-img, .lightbox-caption, .lightbox-controls')) dialog.close();
   });
 
   dialog.addEventListener('keydown', (e) => {

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Wiring schematic: Bluetooth plant-watering car</title>
-  <desc id="d">Arduino Uno connected to an HC-05 Bluetooth module, an L298N motor driver with two DC motors, a relay that switches a water pump, an optional water-level sensor, and the batteries.</desc>
+  <desc id="d">Arduino Uno connected to an HC-05 Bluetooth module, an L298N motor driver with two DC motors, a relay that switches a water pump, an optional water-level sensor, and the batteries. The Uno runs from a separate 5 V logic supply (a USB power bank, or a 5 V buck converter into the 5V pin). Its 5V and GND pins power the HC-05 and the relay module, and pin D4 powers the water-level sensor only while it is read. A capacitor across the L298N's battery input absorbs the motors' start-up current, and the pump has its own supply, switched by the relay.</desc>
   <defs>
     <style>
       .box { fill: #ffffff; stroke: #1f2937; stroke-width: 2; }
@@ -26,18 +26,38 @@
   <text class="sub" x="965" y="90" text-anchor="middle">7.4 V · motors</text>
   <path class="pwr" d="M930 104 V190"/>
   <path class="gnd" d="M1000 104 V190"/>
-  <text class="note" x="937" y="150">+</text>
-  <text class="note" x="1007" y="150">−</text>
+  <text class="note" x="937" y="130">+</text>
+  <text class="note" x="1007" y="130">−</text>
+  <!-- bulk capacitor across the L298N's battery input (straight plate = +) -->
+  <path class="pwr" d="M930 160 H960"/>
+  <path d="M960 147 V173" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <path d="M974 147 Q966 160 974 173" stroke="#1f2937" stroke-width="2.5" fill="none"/>
+  <path class="gnd" d="M970 160 H1000"/>
+  <circle class="dot" cx="930" cy="160" r="4"/>
+  <circle class="dot" cx="1000" cy="160" r="4"/>
+  <text class="note" x="1008" y="165">470–1000 µF</text>
+
+  <!-- ===== 5 V logic supply for the Uno ===== -->
+  <rect class="box" x="520" y="30" width="260" height="84" rx="8"/>
+  <text class="title" x="650" y="58" text-anchor="middle">5 V logic supply</text>
+  <text class="sub" x="650" y="80" text-anchor="middle">USB power bank in the USB socket,</text>
+  <text class="sub" x="650" y="100" text-anchor="middle">or a 5 V buck converter → 5V pin</text>
+  <path class="pwr" d="M690 114 V160"/>
+  <text class="note" x="698" y="142">USB cable (5 V + GND)</text>
 
   <!-- ===== Arduino Uno ===== -->
   <rect class="uno" x="480" y="160" width="240" height="430" rx="12"/>
   <text class="title" x="600" y="196" text-anchor="middle">Arduino Uno</text>
   <text class="sub" x="600" y="216" text-anchor="middle">ATmega328P · 5 V</text>
+  <!-- top pin -->
+  <text class="pin" x="690" y="180" text-anchor="middle">USB</text>
   <!-- left pins -->
   <text class="pin" x="492" y="255">D10 (RX)</text>
   <text class="pin" x="492" y="295">D11 (TX)</text>
-  <text class="pin" x="492" y="475">5V</text>
-  <text class="pin" x="492" y="515">GND</text>
+  <text class="pin" x="492" y="350">GND</text>
+  <text class="pin" x="492" y="380">5V</text>
+  <text class="pin" x="492" y="425">D4 (sensor +)</text>
+  <text class="pin" x="492" y="465">GND</text>
   <!-- right pins -->
   <text class="pinr" x="708" y="235">D5 · PWM</text>
   <text class="pinr" x="708" y="270">D7</text>
@@ -45,27 +65,36 @@
   <text class="pinr" x="708" y="340">D6 · PWM</text>
   <text class="pinr" x="708" y="375">D9</text>
   <text class="pinr" x="708" y="410">D12</text>
-  <text class="pinr" x="708" y="565">GND</text>
+  <text class="pinr" x="708" y="535">GND</text>
   <!-- bottom pins -->
-  <text class="pin" x="518" y="578">A0</text>
-  <text class="pin" x="628" y="578">D3</text>
+  <text class="pin" x="530" y="578" text-anchor="middle">A0</text>
+  <text class="pin" x="640" y="578" text-anchor="middle">D3</text>
+  <text class="pin" x="690" y="578" text-anchor="middle">GND</text>
 
   <!-- ===== HC-05 ===== -->
-  <rect class="box" x="90" y="200" width="190" height="170" rx="10"/>
+  <rect class="box" x="90" y="200" width="190" height="195" rx="10"/>
   <text class="title" x="185" y="232" text-anchor="middle">HC-05 Bluetooth</text>
   <text class="pinr" x="268" y="255">TXD</text>
   <text class="pinr" x="268" y="295">RXD</text>
-  <text class="pinr" x="268" y="325">VCC</text>
-  <text class="pinr" x="268" y="355">GND</text>
-  <text class="sub" x="104" y="355">9600 baud</text>
+  <text class="pinr" x="268" y="350">GND</text>
+  <text class="pinr" x="268" y="380">VCC</text>
+  <text class="sub" x="104" y="380">9600 baud</text>
   <path class="sig" d="M280 250 H480"/>
   <path class="sig" d="M280 290 H370"/>
   <path class="sig" d="M440 290 H480"/>
   <rect x="370" y="276" width="70" height="28" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
   <text class="note" x="405" y="295" text-anchor="middle">1k / 2k</text>
   <text class="note" x="405" y="322" text-anchor="middle">divider: 5 V → 3.3 V</text>
-  <path class="pwr" d="M280 320 H330 V470 H480"/>
-  <path class="gnd" d="M280 350 H350 V510 H480"/>
+  <path class="gnd" d="M280 345 H480"/>
+  <path class="pwr" d="M280 375 H480"/>
+
+  <!-- ===== Water-level sensor power (D4, GND) and 5V to the relay ===== -->
+  <path class="sig" d="M480 420 H330 V640"/>
+  <path class="gnd" d="M480 460 H370 V640"/>
+  <path class="pwr" d="M300 375 V610 H170 V775 H500 V700 H560"/>
+  <circle class="dot" cx="300" cy="375" r="4"/>
+  <text class="note" x="335" y="767" text-anchor="middle">5V to relay VCC</text>
+  <path class="gnd" d="M690 590 V640"/>
 
   <!-- ===== L298N ===== -->
   <rect class="box" x="860" y="190" width="200" height="250" rx="10"/>
@@ -87,7 +116,7 @@
   <text class="note" x="790" y="222" text-anchor="middle">speed (PWM)</text>
   <text class="note" x="790" y="327" text-anchor="middle">speed (PWM)</text>
   <!-- common ground -->
-  <path class="gnd" d="M720 560 H990 V440"/>
+  <path class="gnd" d="M720 530 H990 V440"/>
   <circle class="dot" cx="990" cy="440" r="4"/>
 
   <!-- ===== Motors ===== -->
@@ -105,35 +134,41 @@
   <text class="note" x="1066" y="352">OUT3/4</text>
 
   <!-- ===== Water-level sensor ===== -->
-  <rect class="box" x="200" y="640" width="200" height="90" rx="10"/>
-  <text class="title" x="300" y="672" text-anchor="middle">Water-level sensor</text>
-  <text class="sub" x="300" y="694" text-anchor="middle">optional · in the tank</text>
-  <text class="sub" x="300" y="714" text-anchor="middle">stops the pump if dry</text>
-  <path class="sig" d="M530 590 V685 H400"/>
+  <rect class="box" x="200" y="640" width="240" height="100" rx="10"/>
+  <text class="pin" x="330" y="658" text-anchor="middle">+</text>
+  <text class="pin" x="370" y="658" text-anchor="middle">−</text>
+  <text class="pin" x="410" y="658" text-anchor="middle">S</text>
+  <text class="title" x="320" y="684" text-anchor="middle">Water-level sensor</text>
+  <text class="sub" x="320" y="704" text-anchor="middle">optional · in the tank</text>
+  <text class="sub" x="320" y="723" text-anchor="middle">stops the pump if dry</text>
+  <path class="sig" d="M530 590 V615 H410 V640"/>
 
   <!-- ===== Relay ===== -->
-  <rect class="box" x="560" y="640" width="170" height="90" rx="10"/>
-  <text class="title" x="645" y="672" text-anchor="middle">Relay module</text>
-  <text class="sub" x="645" y="694" text-anchor="middle">active LOW</text>
-  <text class="pin" x="572" y="720">COM</text>
-  <text class="pinr" x="718" y="720">NO</text>
+  <rect class="box" x="560" y="640" width="170" height="100" rx="10"/>
+  <text class="pin" x="640" y="658" text-anchor="middle">IN</text>
+  <text class="pin" x="690" y="658" text-anchor="middle">GND</text>
+  <text class="pin" x="572" y="705">VCC</text>
+  <text class="title" x="645" y="684" text-anchor="middle">Relay module</text>
+  <text class="sub" x="665" y="705" text-anchor="middle">active LOW</text>
+  <text class="pin" x="572" y="730">COM</text>
+  <text class="pinr" x="718" y="730">NO</text>
   <path class="sig" d="M640 590 V640"/>
-  <text class="note" x="648" y="622">IN</text>
 
   <!-- ===== Pump ===== -->
-  <rect class="box" x="800" y="640" width="160" height="90" rx="10"/>
-  <text class="title" x="880" y="672" text-anchor="middle">Mini water pump</text>
-  <text class="sub" x="880" y="694" text-anchor="middle">3–6 V DC, submersible</text>
-  <path class="pwr" d="M706 730 V765 H830 V730"/>
-  <text class="note" x="768" y="757" text-anchor="middle">pump +</text>
+  <rect class="box" x="800" y="640" width="160" height="100" rx="10"/>
+  <text class="title" x="880" y="677" text-anchor="middle">Mini water pump</text>
+  <text class="sub" x="880" y="699" text-anchor="middle">3–6 V DC, submersible</text>
+  <path class="pwr" d="M706 740 V770 H830 V740"/>
+  <text class="note" x="768" y="762" text-anchor="middle">pump +</text>
 
   <!-- ===== Pump supply ===== -->
-  <rect class="box" x="1010" y="640" width="160" height="90" rx="10"/>
-  <text class="title" x="1090" y="672" text-anchor="middle">Pump supply</text>
-  <text class="sub" x="1090" y="694" text-anchor="middle">4 × AA or 5 V bank</text>
-  <path class="gnd" d="M960 700 H1010"/>
-  <text class="note" x="985" y="692" text-anchor="middle">−</text>
-  <path class="pwr" d="M1090 730 V800 H592 V730"/>
+  <rect class="box" x="1010" y="640" width="160" height="100" rx="10"/>
+  <text class="title" x="1090" y="677" text-anchor="middle">Pump supply</text>
+  <text class="sub" x="1090" y="699" text-anchor="middle">3 × AA, 4 × NiMH AA</text>
+  <text class="sub" x="1090" y="718" text-anchor="middle">or a 5 V power bank</text>
+  <path class="gnd" d="M960 715 H1010"/>
+  <text class="note" x="985" y="707" text-anchor="middle">−</text>
+  <path class="pwr" d="M1090 740 V800 H592 V740"/>
   <text class="note" x="840" y="822" text-anchor="middle">pump supply + → relay COM (relay switches the pump's + line)</text>
 
   <!-- ===== Water line ===== -->
@@ -142,10 +177,10 @@
 
   <!-- ===== Legend ===== -->
   <g transform="translate(40 60)">
-    <rect x="0" y="0" width="300" height="110" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+    <rect x="0" y="0" width="330" height="110" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
     <path class="sig" d="M18 26 H62"/><text class="note" x="72" y="30">Signal (Arduino pins)</text>
     <path class="pwr" d="M18 50 H62"/><text class="note" x="72" y="54">Power (+)</text>
-    <path class="gnd" d="M18 74 H62"/><text class="note" x="72" y="78">Ground (all grounds joined)</text>
+    <path class="gnd" d="M18 74 H62"/><text class="note" x="72" y="78">Ground (joined, except the pump circuit)</text>
     <path class="h2o" d="M18 96 H62"/><text class="note" x="72" y="100">Water</text>
   </g>
 </svg>
