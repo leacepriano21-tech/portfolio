@@ -151,7 +151,7 @@
               <li><strong>Admin, Manager and Staff roles</strong>, checked on every page: anything outside a role returns a "permission denied" page.</li>
               <li><strong>Stock in, stock out and adjustments</strong> run in atomic database transactions with row locks, so quantities never go negative.</li>
               <li><strong>Dashboard</strong> with stock value, low-stock alerts and a 7-day movement chart; reports export to CSV.</li>
-              <li><strong>83 automated tests</strong> covering stock rules, role access, user management and reports.</li>
+              <li><strong>105 automated tests</strong> covering stock rules, role access, user management and reports.</li>
             </ul>
           </div>
           <div class="gallery">
@@ -188,7 +188,7 @@
               <li><strong>Menu, cart and checkout</strong> with categories, search, validation and a ₱50 delivery fee.</li>
               <li><strong>The server recomputes every price</strong> from the database, so prices sent by a browser can't be tampered with.</li>
               <li><strong>Staff board</strong> with admin and cashier roles; orders move Pending → Preparing → Ready → Completed.</li>
-              <li><strong>Sales summary</strong> written in SQL, and <strong>78 automated tests</strong> for the API and pricing rules.</li>
+              <li><strong>Sales summary</strong> written in SQL, and <strong>118 automated tests</strong> for the API and pricing rules.</li>
             </ul>
           </div>
           <div class="gallery">
@@ -225,7 +225,7 @@
               <li><strong>Resident records</strong> with search, filters and validation; age is computed from the birthdate.</li>
               <li><strong>Population dashboard</strong> by purok, age group and sex, with counts of voters, seniors, PWD and 4Ps members.</li>
               <li><strong>Printable Barangay Clearance</strong> and Certificate of Residency, with control numbers and an issue log.</li>
-              <li><strong>Staff login</strong> with admin and staff roles checked in the API, and <strong>51 automated tests</strong>.</li>
+              <li><strong>Staff login</strong> with admin and staff roles checked in the API, and <strong>99 automated tests</strong>.</li>
             </ul>
           </div>
           <div class="gallery">
@@ -261,7 +261,7 @@
             <ul class="highlights">
               <li><strong>8-direction driving</strong> with 10 speed steps, from any Bluetooth RC-car app.</li>
               <li><strong>Spray on/off or a timed burst</strong> through a relay-switched water pump.</li>
-              <li><strong>Safety:</strong> stops by itself when the signal is lost, limits pump run time, and can block dry running with a water-level sensor.</li>
+              <li><strong>Safety:</strong> stops by itself when the signal is lost, limits pump run time with a rest period between sprays, and can block dry running with a water-level sensor.</li>
               <li><strong>Non-blocking firmware</strong> built on <code>millis()</code>, so it keeps listening while it drives and sprays.</li>
             </ul>
           </div>
@@ -282,7 +282,7 @@
           </div>
           <div class="project-body">
             <div>
-              <p>A remote-controlled car driven from an Android phone over Bluetooth, with an ultrasonic sensor that slows it down near obstacles and stops it before a collision.</p>
+              <p>A remote-controlled car driven from an Android phone over Bluetooth, with an ultrasonic sensor that slows it down near obstacles and stops it when something is 20 cm ahead.</p>
               <div class="repo-row">
                 <a class="link-repo" href="https://github.com/leacepriano21-tech/bluetooth-rc-car" target="_blank" rel="noopener">View code on GitHub →</a>
                 <a class="ci-badge" href="https://github.com/leacepriano21-tech/bluetooth-rc-car/actions/workflows/compile.yml" target="_blank" rel="noopener"><img src="https://github.com/leacepriano21-tech/bluetooth-rc-car/actions/workflows/compile.yml/badge.svg" width="162" height="20" alt="Bluetooth RC Car: latest GitHub Actions firmware compile"></a>
@@ -290,7 +290,7 @@
             </div>
             <ul class="highlights">
               <li><strong>8-direction driving</strong> with 10 speed steps, from any Bluetooth RC-car app.</li>
-              <li><strong>Obstacle stop:</strong> at 20 cm it stops and refuses to go forward until the path is clear; reversing and turning still work.</li>
+              <li><strong>Obstacle stop:</strong> at 20 cm it stops and refuses to go forward until several readings in a row show a clear path; reversing and turning still work. If the sensor stops answering, forward stays blocked.</li>
               <li><strong>Slow zone</strong> within 50 cm, plus "forward blocked" and "path clear" messages on the phone.</li>
               <li><strong>Interrupt-timed echo</strong> instead of <code>pulseIn()</code>, so the car never stops listening for commands.</li>
             </ul>
